@@ -22,10 +22,15 @@ const nextConfig = {
         util: false,
       };
     }
-    // Optional React-Native-only dep pulled by @metamask/sdk; not used on web.
+    // Optional deps pulled transitively by wallet connectors but not used on
+    // the web build:
+    //  - @react-native-async-storage/async-storage via @metamask/sdk
+    //  - @x402/* payment SDKs via @base-org/account -> @coinbase/cdp-sdk
+    //  - pino-pretty via pino (logger) used by WalletConnect
     config.plugins.push(
       new webpack.IgnorePlugin({
-        resourceRegExp: /^@react-native-async-storage\/async-storage$/,
+        resourceRegExp:
+          /^(@react-native-async-storage\/async-storage|@x402\/.*|pino-pretty)$/,
       })
     );
     return config;

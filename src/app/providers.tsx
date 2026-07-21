@@ -1,8 +1,9 @@
-import '@/styles/globals.css';
+'use client';
+
 import { siweClient } from '@/utils/siweClient';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ConnectKitProvider, getDefaultConfig } from 'connectkit';
-import type { AppProps } from 'next/app';
+import { useState } from 'react';
 import { WagmiProvider, createConfig, http } from 'wagmi';
 import { mainnet, sepolia as sepoliaBase } from 'wagmi/chains';
 
@@ -42,15 +43,15 @@ const config = createConfig(
   })
 );
 
-const queryClient = new QueryClient();
+export function Providers({ children }: { children: React.ReactNode }) {
+  const [queryClient] = useState(() => new QueryClient());
 
-export default function App({ Component, pageProps }: AppProps) {
   return (
     <WagmiProvider config={config}>
       <QueryClientProvider client={queryClient}>
         <siweClient.Provider>
           <ConnectKitProvider options={{ initialChainId: sepolia.id }}>
-            <Component {...pageProps} />
+            {children}
           </ConnectKitProvider>
         </siweClient.Provider>
       </QueryClientProvider>
