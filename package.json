@@ -12,6 +12,7 @@
     "@tanstack/react-query": "^5.101.3",
     "connectkit": "^1.9.2",
     "connectkit-next-siwe": "^0.3.0",
+    "iron-session": "^8",
     "next": "^15.5.14",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
